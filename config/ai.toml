@@ -1,0 +1,488 @@
+# ThesisGuard AI catalog: destinations (privacy facts), models (capabilities)
+# and data-policy profiles. This file is reviewed configuration, NOT secrets.
+#
+# IMPORTANT: privacy facts below are RECORDS of a provider's published terms
+# as read on `terms_checked`. They are not guarantees and can change at any
+# time. Before a real provider is enabled (CP6), its terms must be re-read and
+# `terms_checked` updated; the application refuses to use a real destination
+# whose facts are older than AI_TERMS_MAX_AGE_DAYS.
+#
+# Tri-state facts accept true, false or "unknown". "unknown" is NEVER treated
+# as safe by the policy engine.
+#
+# retention:  "none"     = provider states it does not retain request data
+#             "limited"  = retained for a limited period (e.g. abuse checks)
+#             "unknown"  = not stated / not verified
+
+schema_version = 1
+
+# --- Destinations: where data can go, and what we know about it -------------
+
+[destinations.fake]
+kind = "test"
+provider = "fake"
+plan = "test"
+description = "Deterministic in-process FakeProvider used by automated tests; sends nothing anywhere."
+trains_on_data = false
+human_review = false
+retention = "none"
+zero_data_retention_available = false
+zero_data_retention_enabled = false
+leaves_machine = false
+requires_verified_local_endpoint = false
+terms_url = ""
+terms_checked = ""
+facts_note = "Test double; no external processing."
+
+[destinations.demo]
+kind = "test"
+provider = "demo"
+plan = "demo"
+description = "Keyless offline demo: pre-written answers for the sample thesis; sends nothing anywhere."
+trains_on_data = false
+human_review = false
+retention = "none"
+zero_data_retention_available = false
+zero_data_retention_enabled = false
+leaves_machine = false
+requires_verified_local_endpoint = false
+terms_url = ""
+terms_checked = ""
+facts_note = "Runs inside ThesisGuard; no external processing."
+
+[destinations.ollama_local]
+kind = "ai_provider"
+provider = "ollama"
+plan = "self_hosted"
+description = "Ollama running on this machine. Private ONLY if its endpoint is verified to be local (CP6)."
+trains_on_data = false
+human_review = false
+retention = "none"
+zero_data_retention_available = false
+zero_data_retention_enabled = false
+leaves_machine = false
+requires_verified_local_endpoint = true
+terms_url = "https://ollama.com"
+terms_checked = "2026-11-22"
+facts_note = "Facts assume a loopback endpoint. A remote Ollama server must be configured as a separate destination with its own facts."
+
+[destinations.gemini_free]
+kind = "ai_provider"
+provider = "gemini"
+plan = "free"
+description = "Google Gemini API, unpaid (free) tier."
+trains_on_data = true
+human_review = true
+retention = "unknown"
+zero_data_retention_available = false
+zero_data_retention_enabled = false
+leaves_machine = true
+requires_verified_local_endpoint = false
+terms_url = "https://aistudio.google.com/docs/terms"
+terms_checked = "2026-11-22"
+facts_note = "Unpaid Services: content used to improve Google products and ML; human reviewers may read input/output; terms say not to submit sensitive, confidential or personal information. Users must be 18+."
+
+[destinations.groq_free]
+kind = "ai_provider"
+provider = "groq"
+plan = "free"
+description = "GroqCloud, free plan."
+trains_on_data = "unknown"
+human_review = "unknown"
+retention = "limited"
+zero_data_retention_available = true
+zero_data_retention_enabled = false
+leaves_machine = true
+requires_verified_local_endpoint = false
+terms_url = "https://console.groq.com/docs/your-data"
+terms_checked = "2026-11-22"
+facts_note = "No retention by default, but may log up to 30 days for reliability/abuse unless opted out; ZDR can be enabled in Data Controls. Training use not stated."
+
+# --- Providers: how to connect (no secrets: only the NAME of the variable) --
+# adapter:              "fake" (tests) | "openai_compatible" (shared HTTP adapter)
+# base_url / base_url_env / default_base_url: where requests go
+# api_key_env:          environment variable holding the key ("" = no key)
+# auth:                 "bearer" | "none"
+# max_tokens_field:     request field name for the output-token limit
+# retry_safe_statuses:  HTTP statuses the provider DOCUMENTS as "rejected
+#                       before processing": the only server errors ever
+#                       retried automatically. Ambiguous 5xx are never retried.
+# rate_limit_headers:   "groq" (x-ratelimit-* semantics documented by Groq) | "none"
+# NOTE: CP6a made NO request to any provider; all of this is from documentation.
+
+[providers.fake]
+adapter = "fake"
+base_url = ""
+base_url_env = ""
+default_base_url = ""
+api_key_env = ""
+auth = "none"
+max_tokens_field = "max_tokens"
+retry_safe_statuses = []
+rate_limit_headers = "none"
+docs_url = ""
+docs_checked = ""
+
+[providers.demo]
+adapter = "demo"
+base_url = ""
+base_url_env = ""
+default_base_url = ""
+api_key_env = ""
+auth = "none"
+max_tokens_field = "max_tokens"
+retry_safe_statuses = []
+rate_limit_headers = "none"
+docs_url = ""
+docs_checked = ""
+
+[providers.groq]
+adapter = "openai_compatible"
+base_url = "https://api.groq.com/openai/v1"
+base_url_env = ""
+default_base_url = ""
+api_key_env = "GROQ_API_KEY"
+auth = "bearer"
+max_tokens_field = "max_completion_tokens"
+retry_safe_statuses = [498]    # "Flex Tier Capacity Exceeded"
+rate_limit_headers = "groq"
+docs_url = "https://console.groq.com/docs/openai"
+docs_checked = "2026-11-24"
+
+[providers.gemini]
+adapter = "openai_compatible"
+base_url = "https://generativelanguage.googleapis.com/v1beta/openai/"
+base_url_env = ""
+default_base_url = ""
+api_key_env = "GEMINI_API_KEY"
+auth = "bearer"
+max_tokens_field = "max_tokens"
+retry_safe_statuses = []       # docs advise retrying 429/503 but do not guarantee non-processing
+rate_limit_headers = "none"
+docs_url = "https://aistudio.google.com/docs/openai"
+docs_checked = "2026-11-24"
+
+[providers.ollama]
+adapter = "openai_compatible"
+base_url = ""
+base_url_env = "OLLAMA_BASE_URL"
+default_base_url = "http://127.0.0.1:11434/v1"
+api_key_env = ""
+auth = "none"
+max_tokens_field = "max_tokens"
+retry_safe_statuses = [503]    # FAQ: 503 "overloaded" when the request queue is full
+rate_limit_headers = "none"
+docs_url = "https://docs.ollama.com/api/openai-compatibility"
+docs_checked = "2026-11-24"
+
+# --- Models: capabilities of one model on one destination (plan) -----------
+# Six DIFFERENT limits are kept apart:
+#   context_window_tokens  input + output per request (model property)
+#   max_output_tokens      most the model can generate (model property)
+#   max_request_tokens     optional hard per-request size, ONLY if documented
+#   rate_limits.rpm / tpm  throughput per minute (plan property)
+#   rate_limits.rpd / tpd  daily budget (plan property)
+#   rate_limits.daily_reset / daily_reset_tz
+#                          how the provider's daily quota resets: utc_midnight,
+#                          rolling_24h, provider_calendar (+ time zone) or unknown.
+#                          Gemini documents "RPD quotas reset at midnight Pacific
+#                          time"; Groq's window is not documented (its live
+#                          x-ratelimit-reset-requests header gives the real reset).
+# A TPM quota is NOT a request-size limit. "unknown" = do not throttle in
+# advance; live rate-limit headers, where a provider sends them, win.
+# capability_source: "test" | "documentation" (UNVERIFIED by live calls) |
+#                    "estimate" (not confirmed by docs either) | "live_verified"
+# request_options: allow-listed extra request fields (currently reasoning_effort).
+
+[models."fake/structured"]
+destination = "fake"
+provider_model = "fake-structured"
+context_window_tokens = 16000
+max_output_tokens = 2000
+structured_output = "json_schema"   # json_schema_strict | json_schema | json_object | none
+reports_usage = true
+supports_seed = true
+supports_system_role = true
+supports_temperature = true
+timeout_seconds = 30
+capability_source = "test"
+capability_checked = ""
+capability_note = "Test double."
+request_options = {}
+rate_limits = { rpm = "unknown", tpm = "unknown", rpd = "unknown", tpd = "unknown", daily_reset = "unknown", daily_reset_tz = "", source = "", checked = "" }
+
+[models."fake/plain-small"]
+destination = "fake"
+provider_model = "fake-plain-small"
+context_window_tokens = 1500
+max_output_tokens = 300
+structured_output = "none"
+reports_usage = false
+supports_seed = false
+supports_system_role = true
+supports_temperature = true
+timeout_seconds = 30
+capability_source = "test"
+capability_checked = ""
+capability_note = "Test double without structured output."
+request_options = {}
+rate_limits = { rpm = "unknown", tpm = "unknown", rpd = "unknown", tpd = "unknown", daily_reset = "unknown", daily_reset_tz = "", source = "", checked = "" }
+
+[models."demo/sample"]
+destination = "demo"
+provider_model = "demo-sample"
+context_window_tokens = 32000
+max_output_tokens = 4000
+structured_output = "json_schema"
+reports_usage = true
+supports_seed = false
+supports_system_role = true
+supports_temperature = true
+timeout_seconds = 30
+capability_source = "test"
+capability_checked = ""
+capability_note = "Keyless demo: pre-written answers for docs/sample_thesis, simple fallbacks for other theses."
+request_options = {}
+rate_limits = { rpm = "unknown", tpm = "unknown", rpd = "unknown", tpd = "unknown", daily_reset = "unknown", daily_reset_tz = "", source = "", checked = "" }
+
+[models."groq-free/gpt-oss-120b"]
+destination = "groq_free"
+provider_model = "openai/gpt-oss-120b"
+context_window_tokens = 131072
+max_output_tokens = 65536
+structured_output = "json_schema_strict"
+reports_usage = true
+supports_seed = false
+supports_system_role = true
+supports_temperature = true
+timeout_seconds = 120
+capability_source = "documentation"
+capability_checked = "2026-11-24"
+capability_note = "Production model; strict structured outputs per Groq docs. Not verified by a live call."
+request_options = { reasoning_effort = "low" }
+# Free plan limits from the rate-limits page (re-read 2026-12-09): 30 RPM, 1K RPD,
+# 8K TPM, 200K TPD. 8K TPM was also confirmed by this account's live
+# x-ratelimit-* headers on 2026-12-09. TPM MUST be known here: the analysis
+# context budget is capped by it, and with "unknown" a long thesis was sent
+# whole (13.7K tokens), rejected, and 6 of 7 aspects then failed.
+rate_limits = { rpm = 30, tpm = 8000, rpd = 1000, tpd = 200000, daily_reset = "unknown", daily_reset_tz = "", source = "https://console.groq.com/docs/rate-limits", checked = "2026-12-09" }
+
+[models."groq-free/gpt-oss-20b"]
+destination = "groq_free"
+provider_model = "openai/gpt-oss-20b"
+context_window_tokens = 131072
+max_output_tokens = 65536
+structured_output = "json_schema_strict"
+reports_usage = true
+supports_seed = false
+supports_system_role = true
+supports_temperature = true
+timeout_seconds = 120
+capability_source = "documentation"
+capability_checked = "2026-11-24"
+capability_note = "Production model; strict structured outputs per Groq docs. Not verified by a live call."
+request_options = { reasoning_effort = "low" }
+rate_limits = { rpm = 30, tpm = 8000, rpd = 1000, tpd = 200000, daily_reset = "unknown", daily_reset_tz = "", source = "https://console.groq.com/docs/rate-limits", checked = "2026-12-09" }
+
+# Gemini 3.5 Flash-Lite: the DEFAULT Gemini entry (first in this file, so the
+# diagnostics pick it). Facts from aistudio.google.com/docs (read 2026-11-25):
+# models/gemini-3.5-flash-lite ("Stable"; input 1,048,576 / output 65,536
+# tokens; free tier "Free of charge", "Used to improve our products: Yes";
+# paid $0.30 in / $2.50 out per 1M), thinking ("On (minimal)"; levels
+# minimal/low/medium/high; "max_output_tokens applies to the combined total of
+# thinking tokens and output tokens"), openai ("Reasoning cannot be turned off
+# for ... Gemini 3"; "none" is documented for 2.5 models only, so NO
+# reasoning_effort is sent and the model keeps its default "minimal"),
+# whats-new-gemini-3.6 ("temperature, top_p, and top_k are deprecated and
+# ignored"; future generations answer HTTP 400, so temperature is NOT sent).
+# context_window_tokens and max_output_tokens are ThesisGuard's CAPS, not the
+# model's limits: the analysis runner fills the context up to this value, and
+# 128K keeps it from sending far more thesis text than needed. The REST form of
+# json_schema on the OpenAI-compatible layer is not documented (only the SDK's
+# .parse, which sends the same response_format): verified by the live diagnostic.
+# Free-tier RPM/TPM/RPD are shown only in AI Studio: unknown until provided.
+[models."gemini-free/gemini-3.5-flash-lite"]
+destination = "gemini_free"
+provider_model = "gemini-3.5-flash-lite"
+context_window_tokens = 128000
+max_output_tokens = 8192
+structured_output = "json_schema"
+reports_usage = true
+supports_seed = false
+supports_system_role = true
+supports_temperature = false
+timeout_seconds = 120
+capability_source = "documentation"
+capability_checked = "2026-11-25"
+capability_note = "Stable; free tier (used to improve Google products). Thinking cannot be disabled (default minimal) and its tokens count toward max_tokens; temperature deprecated and ignored, so not sent. OpenAI-layer json_schema not documented in REST form. Not verified by a live call."
+request_options = {}
+rate_limits = { rpm = "unknown", tpm = "unknown", rpd = "unknown", tpd = "unknown", daily_reset = "provider_calendar", daily_reset_tz = "America/Los_Angeles", source = "https://aistudio.google.com/docs/rate-limits", checked = "2026-11-25" }
+
+# Gemini 2.5 Flash-Lite: kept for compatibility. Not deprecated, but since late
+# 2026 Google limits 2.5 access "to users who have actively used them in the
+# past": a NEW project gets HTTP 404 (AI_MODEL_UNAVAILABLE), as the first live
+# diagnostic showed. Select it explicitly (--model / AI_DEFAULT_MODEL) only if
+# your Google project still has 2.5 access.
+[models."gemini-free/gemini-2.5-flash-lite"]
+destination = "gemini_free"
+provider_model = "gemini-2.5-flash-lite"
+context_window_tokens = 128000
+max_output_tokens = 8192
+structured_output = "json_schema"
+reports_usage = true
+supports_seed = false
+supports_system_role = true
+supports_temperature = true
+timeout_seconds = 120
+capability_source = "estimate"
+capability_checked = "2026-11-24"
+capability_note = "Listed as free-tier on the pricing page (2026-11-22). Context/output sizes are conservative estimates, not confirmed from the models page; the compatibility layer is in beta."
+request_options = { reasoning_effort = "none" }
+# Gemini free-tier per-model limits are shown only inside AI Studio.
+rate_limits = { rpm = "unknown", tpm = "unknown", rpd = "unknown", tpd = "unknown", daily_reset = "provider_calendar", daily_reset_tz = "America/Los_Angeles", source = "https://aistudio.google.com/docs/rate-limits", checked = "2026-11-22" }
+
+# --- Local models on Ollama ----------------------------------------------------
+# SERVER CONTEXT REQUIREMENT (CP14): every ollama_local model below assumes the
+# Ollama server runs with OLLAMA_CONTEXT_LENGTH=16384. That variable belongs to
+# the Ollama SERVER (one value for every model it loads), not to ThesisGuard,
+# and Ollama's OpenAI-compatible endpoint cannot change it per request. Ollama's
+# own default is 4096 below 24 GiB VRAM (docs.ollama.com/context-length, read
+# 2026-11-25), and at 4096 the question-generation prompt cannot fit at all.
+#
+# context_window_tokens is therefore a REQUIREMENT on the server, not a fact
+# verified against it: no Ollama server has been contacted (CP15 verifies it
+# live). It must be identical for every ollama_local model
+# (backend/tests/test_local_ai_fit.py) and equal to the server's setting:
+# if the server runs a SMALLER context, prompts are cut in a way no response
+# check can detect (backend/ai/context_budget.py). ThesisGuard warns about this
+# at startup whenever an Ollama model is configured.
+#
+# Other facts from public Ollama pages (read 2026-11-24/25): library pages
+# (tag, size, native context, capability badges); docs.ollama.com
+# api/openai-compatibility (response_format, seed, reasoning_effort "none"
+# requests no thinking); capabilities/structured-outputs ("work through the
+# OpenAI-compatible API via response_format"; json_schema not named
+# explicitly). max_output_tokens is our own cap; the pages state no output
+# limit. Quantization is not stated. Nothing here is verified by a live call.
+
+[models."ollama/qwen3:8b"]
+destination = "ollama_local"
+provider_model = "qwen3:8b"
+context_window_tokens = 16384
+max_output_tokens = 2048
+structured_output = "json_schema"
+reports_usage = true
+supports_seed = true
+supports_system_role = true
+supports_temperature = true
+timeout_seconds = 900     # CPU inference: minutes, not seconds
+capability_source = "estimate"
+capability_checked = "2026-11-25"
+capability_note = "CP14 recommended default. Requires the Ollama server to run with OLLAMA_CONTEXT_LENGTH=16384 (not verified). Same family as qwen3:4b/14b (reasoning_effort 'none' requests no thinking); size (~5 GB) and capabilities NOT re-read from ollama.com in the offline CP14, hence 'estimate'. Not verified by a live call."
+request_options = { reasoning_effort = "none" }
+rate_limits = { rpm = "unknown", tpm = "unknown", rpd = "unknown", tpd = "unknown", daily_reset = "unknown", daily_reset_tz = "", source = "", checked = "" }
+
+[models."ollama/qwen3:14b"]
+destination = "ollama_local"
+provider_model = "qwen3:14b"
+context_window_tokens = 16384
+max_output_tokens = 2048
+structured_output = "json_schema"
+reports_usage = true
+supports_seed = true
+supports_system_role = true
+supports_temperature = true
+timeout_seconds = 900     # CPU inference; a full 16K prompt on 14B may exceed this (measure in CP15)
+capability_source = "documentation"
+capability_checked = "2026-11-24"
+capability_note = "Ollama OpenAI-compatibility docs. Requires the Ollama server to run with OLLAMA_CONTEXT_LENGTH=16384 (not verified). Not verified by a live call."
+request_options = { reasoning_effort = "none" }
+rate_limits = { rpm = "unknown", tpm = "unknown", rpd = "unknown", tpd = "unknown", daily_reset = "unknown", daily_reset_tz = "", source = "", checked = "" }
+
+[models."ollama/qwen3-coder:30b"]
+destination = "ollama_local"
+provider_model = "qwen3-coder:30b"
+context_window_tokens = 16384
+max_output_tokens = 2048
+structured_output = "json_schema"
+reports_usage = true
+supports_seed = true
+supports_system_role = true
+supports_temperature = true
+timeout_seconds = 900
+capability_source = "documentation"
+capability_checked = "2026-11-24"
+capability_note = "Ollama OpenAI-compatibility docs. Requires the Ollama server to run with OLLAMA_CONTEXT_LENGTH=16384 (not verified). Not verified by a live call."
+request_options = {}
+rate_limits = { rpm = "unknown", tpm = "unknown", rpd = "unknown", tpd = "unknown", daily_reset = "unknown", daily_reset_tz = "", source = "", checked = "" }
+
+[models."ollama/llama3.2:3b"]
+destination = "ollama_local"
+provider_model = "llama3.2:3b"
+context_window_tokens = 16384
+max_output_tokens = 2048
+structured_output = "json_schema"
+reports_usage = true
+supports_seed = true
+supports_system_role = true
+supports_temperature = true
+timeout_seconds = 900     # CPU inference
+capability_source = "documentation"
+capability_checked = "2026-11-25"
+capability_note = "ollama.com/library/llama3.2: 2.0GB, 128K native context, tools badge, no thinking. Requires the Ollama server to run with OLLAMA_CONTEXT_LENGTH=16384 (not verified). Not verified by a live call."
+request_options = {}
+rate_limits = { rpm = "unknown", tpm = "unknown", rpd = "unknown", tpd = "unknown", daily_reset = "unknown", daily_reset_tz = "", source = "", checked = "" }
+
+[models."ollama/qwen3:4b"]
+destination = "ollama_local"
+provider_model = "qwen3:4b"
+context_window_tokens = 16384
+max_output_tokens = 2048
+structured_output = "json_schema"
+reports_usage = true
+supports_seed = true
+supports_system_role = true
+supports_temperature = true
+timeout_seconds = 900
+capability_source = "documentation"
+capability_checked = "2026-11-25"
+capability_note = "ollama.com/library/qwen3: 2.5GB, 256K native context, tools and thinking badges. reasoning_effort 'none' requests no thinking (docs.ollama.com/api/openai-compatibility). Requires the Ollama server to run with OLLAMA_CONTEXT_LENGTH=16384 (not verified). Not verified by a live call."
+request_options = { reasoning_effort = "none" }
+rate_limits = { rpm = "unknown", tpm = "unknown", rpd = "unknown", tpd = "unknown", daily_reset = "unknown", daily_reset_tz = "", source = "", checked = "" }
+
+[models."ollama/granite3.3:8b"]
+destination = "ollama_local"
+provider_model = "granite3.3:8b"
+context_window_tokens = 16384
+max_output_tokens = 2048
+structured_output = "json_schema"
+reports_usage = true
+supports_seed = true
+supports_system_role = true
+supports_temperature = true
+timeout_seconds = 900
+capability_source = "documentation"
+capability_checked = "2026-11-25"
+capability_note = "ollama.com/library/granite3.3: 4.9GB, 128K native context, tools badge, thinking described in its readme, Apache 2.0. reasoning_effort 'none' requests no thinking. Requires the Ollama server to run with OLLAMA_CONTEXT_LENGTH=16384 (not verified). Not verified by a live call."
+request_options = { reasoning_effort = "none" }
+rate_limits = { rpm = "unknown", tpm = "unknown", rpd = "unknown", tpd = "unknown", daily_reset = "unknown", daily_reset_tz = "", source = "", checked = "" }
+
+# --- Profiles: which data classes each destination may receive -----------
+# Profiles ONLY change these allow-lists. Consent, "unknown is unsafe",
+# verified-local endpoints and terms freshness are enforced in every profile.
+
+[profiles.default]
+fake = ["synthetic", "public_verified", "personal", "confidential"]
+demo = ["synthetic", "public_verified", "personal", "confidential"]
+ollama_local = ["synthetic", "public_verified", "personal", "confidential"]
+gemini_free = ["synthetic", "public_verified"]
+groq_free = ["synthetic", "public_verified"]
+
+[profiles.fyp_demo]
+# Explicitly relaxed for the final-year project. Free-tier providers are NOT
+# private: confidential data still requires destination-specific consent.
+fake = ["synthetic", "public_verified", "personal", "confidential"]
+demo = ["synthetic", "public_verified", "personal", "confidential"]
+ollama_local = ["synthetic", "public_verified", "personal", "confidential"]
+gemini_free = ["synthetic", "public_verified", "personal", "confidential"]
+groq_free = ["synthetic", "public_verified", "personal", "confidential"]

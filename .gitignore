@@ -1,0 +1,41 @@
+# Secrets (keep .env.example)
+.env
+.env.*
+!.env.example
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Node / frontend
+node_modules/
+frontend/dist/
+*.local
+
+# Local data: database, uploads, processing output
+thesisguard.db
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+*.bak
+*.backup
+storage/
+scratch_storage/
+
+# Logs
+*.log
+
+# Editors / OS
+.obsidian/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

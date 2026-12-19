@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-hidden="true">
+  <!-- ThesisGuard portrait: Prof. Daniel Okafor, Research Critic. Fictional, original illustration; static (no animation). -->
+  <defs>
+    <radialGradient id="c-bg" cx="50%" cy="35%" r="75%"><stop offset="0" stop-color="#8a4b5c"/><stop offset="1" stop-color="#3f1f2b"/></radialGradient>
+    <linearGradient id="c-jacket" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6b6559"/><stop offset="1" stop-color="#454038"/></linearGradient>
+  </defs>
+  <rect width="256" height="256" fill="url(#c-bg)"/>
+  <!-- shoulders: tweed jacket, light shirt, burgundy tie -->
+  <path d="M28 256c4-48 36-76 100-76s96 28 100 76z" fill="url(#c-jacket)"/>
+  <path d="M60 220l6 2M76 206l6 2M176 206l6 2M192 220l6 2M70 238l6 2M184 238l6 2" stroke="#857e70" stroke-width="2" stroke-linecap="round"/>
+  <path d="M106 182l22 34 22-34z" fill="#eef0f2"/>
+  <path d="M122 190h12l-2 10 6 34-10 10-10-10 6-34z" fill="#7d2336"/>
+  <path d="M98 184l30 52-12 20-26-64zM158 184l-30 52 12 20 26-64z" fill="#57524a"/>
+  <!-- neck -->
+  <path d="M110 148h36v32c0 8-36 8-36 0z" fill="#7a4e36"/>
+  <!-- ears and head -->
+  <ellipse cx="89" cy="114" rx="7" ry="11" fill="#7f5139"/>
+  <ellipse cx="167" cy="114" rx="7" ry="11" fill="#7f5139"/>
+  <ellipse cx="128" cy="108" rx="39" ry="46" fill="#8d5b40"/>
+  <!-- short hair -->
+  <path d="M89 98c0-30 18-48 39-48s40 18 40 48c-4-10-10-18-18-22-8 6-20 8-30 6-12-2-20 2-26 10-2 2-4 4-5 6z" fill="#1f1714"/>
+  <!-- brows and eyes -->
+  <path d="M104 98c6-4 14-4 20-2M132 96c6-2 14-2 20 2" stroke="#1f1714" stroke-width="4" fill="none" stroke-linecap="round"/>
+  <ellipse cx="114" cy="110" rx="4.5" ry="3.6" fill="#ffffff"/><circle cx="114" cy="110" r="2.8" fill="#24180f"/>
+  <ellipse cx="142" cy="110" rx="4.5" ry="3.6" fill="#ffffff"/><circle cx="142" cy="110" r="2.8" fill="#24180f"/>
+  <!-- nose -->
+  <path d="M128 114c-3 8-6 12-2 15 3 2 6 2 9 0" stroke="#6a412c" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+  <!-- trimmed beard and moustache, closed mouth -->
+  <path d="M92 118c0 24 14 40 36 40s36-16 36-40c-4 10-10 14-16 14-6 0-12-4-20-4s-14 4-20 4c-6 0-12-4-16-14z" fill="#241a16"/>
+  <path d="M112 138c8-5 24-5 32 0-8 4-24 4-32 0z" fill="#1a1210"/>
+  <path d="M118 144c6 3 14 3 20 0" stroke="#5c3526" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+</svg>

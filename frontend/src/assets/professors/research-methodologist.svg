@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-hidden="true">
+  <!-- ThesisGuard portrait: Prof. Eleanor Hart, Research Methodologist. Fictional, original illustration; static (no animation). -->
+  <defs>
+    <radialGradient id="m-bg" cx="50%" cy="35%" r="75%"><stop offset="0" stop-color="#8c7f66"/><stop offset="1" stop-color="#4a4234"/></radialGradient>
+    <linearGradient id="m-blazer" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b3732"/><stop offset="1" stop-color="#25221e"/></linearGradient>
+    <linearGradient id="m-hair" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9e7e3"/><stop offset="1" stop-color="#b9b6b0"/></linearGradient>
+  </defs>
+  <rect width="256" height="256" fill="url(#m-bg)"/>
+  <!-- shoulders: charcoal blazer over a white blouse -->
+  <path d="M30 256c4-46 34-74 98-74s94 28 98 74z" fill="url(#m-blazer)"/>
+  <path d="M104 184l24 40 24-40-8-4-16 22-16-22z" fill="#f4f1ec"/>
+  <path d="M96 186l32 54-14 16-30-60zM160 186l-32 54 14 16 30-60z" fill="#2d2a26"/>
+  <circle cx="128" cy="214" r="3.2" fill="#d8c79a"/>
+  <!-- neck -->
+  <path d="M112 150h32v30c0 8-32 8-32 0z" fill="#e0b597"/>
+  <!-- hair behind the head (silver bob) -->
+  <path d="M74 112c-2-44 22-70 54-70s56 26 54 70c-1 22-4 38-10 52-10-6-14-20-14-36H98c0 16-4 30-14 36-6-14-9-30-10-52z" fill="url(#m-hair)"/>
+  <!-- face -->
+  <ellipse cx="128" cy="112" rx="37" ry="45" fill="#efc7aa"/>
+  <ellipse cx="91" cy="116" rx="6" ry="10" fill="#e3b394"/>
+  <ellipse cx="165" cy="116" rx="6" ry="10" fill="#e3b394"/>
+  <!-- fringe -->
+  <path d="M90 100c2-30 18-46 40-46 20 0 36 14 40 40-14-12-30-18-48-18-12 0-22 8-32 24z" fill="url(#m-hair)"/>
+  <!-- brows, round glasses, eyes -->
+  <path d="M103 100c6-4 14-4 20-1M133 99c6-3 14-3 20 1" stroke="#8d8a84" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <circle cx="113" cy="114" r="12" fill="#ffffff" fill-opacity="0.18" stroke="#3b3f4a" stroke-width="3"/>
+  <circle cx="143" cy="114" r="12" fill="#ffffff" fill-opacity="0.18" stroke="#3b3f4a" stroke-width="3"/>
+  <path d="M125 113h6" stroke="#3b3f4a" stroke-width="3"/>
+  <circle cx="113" cy="115" r="3.2" fill="#3a2e28"/>
+  <circle cx="143" cy="115" r="3.2" fill="#3a2e28"/>
+  <!-- nose and a calm, closed mouth -->
+  <path d="M128 118c-2 8-4 12-1 14 2 1 4 1 6 0" stroke="#c99478" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+  <path d="M116 142c7 4 17 4 24 0" stroke="#b56f5d" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <!-- pearl earrings -->
+  <circle cx="91" cy="130" r="3.4" fill="#f6f1e4"/><circle cx="165" cy="130" r="3.4" fill="#f6f1e4"/>
+</svg>
