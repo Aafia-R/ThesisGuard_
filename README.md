@@ -11,7 +11,7 @@ Upload your thesis PDF. ThesisGuard reads it, finds the weak spots, prepares exa
 | PDF processing | Extracts text page by page (Tesseract OCR for scanned pages) and detects chapters and sections |
 | Retrieval (RAG) | Splits the thesis into section-aware chunks and searches them with hybrid search: BM25 keyword matching plus local embeddings (bge-small, runs on your PC), merged with Reciprocal Rank Fusion. Every question and piece of feedback points back to real pages |
 | Thesis analysis | An LLM reviews the thesis aspect by aspect (methodology, results, claims, ...) with evidence |
-| Literature | Optional search on OpenAlex and Crossref for related papers (only search keywords are sent) |
+| Literature | Optional search on OpenAlex and Crossref for related papers (sends a short description of your thesis or search keywords, see [What gets sent where](#what-gets-sent-where)) |
 | Question selection (CSP) | Picks a balanced set of examiner questions under constraints (coverage, no duplicates, difficulty mix) |
 | Knowledge tracing (BKT) | Updates how well you know each topic after every answer |
 | Next move (Expectimax) | Chooses the next question or follow-up that teaches the panel the most about you |
@@ -43,7 +43,7 @@ Open `.env` in a text editor and set `JWT_SECRET_KEY` to any long random string.
 
 That's enough to start in **demo mode**.
 
-The first time a thesis is processed, ThesisGuard downloads the small local embedding model it uses for search (BAAI/bge-small-en-v1.5, about 130 MB) into `storage/models/`. Only the public model files are downloaded; your thesis is never sent anywhere. After that it works offline. If the model can't be loaded, search falls back to BM25 keyword search. Set `RETRIEVAL_EMBEDDINGS_ENABLED=false` in `.env` to turn embeddings off.
+The first time a thesis is processed, ThesisGuard downloads the small local embedding model it uses for search (BAAI/bge-small-en-v1.5, about 130 MB) into `storage/models/`. Only the public model files are downloaded, and this search runs entirely on your PC. After that it works offline. If the model can't be loaded, search falls back to BM25 keyword search. Set `RETRIEVAL_EMBEDDINGS_ENABLED=false` in `.env` to turn embeddings off.
 
 ### Demo mode (no API key)
 
@@ -120,9 +120,9 @@ Without voice you can still type your answers.
 
 ## What gets sent where
 
-- **Demo mode** (`demo/sample`) sends nothing anywhere: the answers are built into ThesisGuard.
+- **Demo mode** (`demo/sample`) sends nothing to any AI provider: the answers are built into ThesisGuard.
 - **Your AI provider** (the one in `AI_DEFAULT_MODEL`) receives excerpts of your thesis and your answers. Free tiers of Groq and Gemini may store and train on what they receive, so use a local Ollama model or a paid tier for unpublished work.
-- **OpenAlex and Crossref** receive only literature search keywords, and only if `LITERATURE_SEARCH_ENABLED=true`.
+- **OpenAlex and Crossref** are used only if `LITERATURE_SEARCH_ENABLED=true`. OpenAlex receives a short description of your thesis (up to 1,400 characters, taken from the AI analysis) to find papers by meaning. If that search isn't available, OpenAlex and Crossref receive search keywords instead. The PDF itself is never sent to them.
 - Everything else (your account, the PDF, the database, voice) stays on your computer.
 
 Your API keys live only in your own `.env`, which is git-ignored.
