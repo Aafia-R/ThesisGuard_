@@ -29,8 +29,8 @@ Stack: FastAPI, SQLAlchemy and SQLite on the backend; React, TypeScript and Vite
 ## Setup (Windows)
 
 ```powershell
-git clone <this repo>
-cd <repo folder>
+git clone https://github.com/Aafia-R/ThesisGuard_.git
+cd ThesisGuard_
 
 python -m venv .venv
 .venv\Scripts\Activate.ps1

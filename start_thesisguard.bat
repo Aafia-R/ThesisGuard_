@@ -6,7 +6,7 @@ cd /d "%~dp0"
 title ThesisGuard launcher
 
 if not exist ".venv\Scripts\python.exe" (
-  echo [!] The Python environment .venv is missing. See README section 3.
+  echo [!] The Python environment .venv is missing. See Setup in the README.
   pause & exit /b 1
 )
 if not exist ".env" (
